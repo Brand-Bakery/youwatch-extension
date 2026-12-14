@@ -1,0 +1,21 @@
+{
+  "description": "Calm mode for YouTube: mood homes, intent sessions, learning paths and a daily watch budget.",
+  "cut": [
+    "ytWordmark",
+    "transcriptExport",
+    "frameNotes",
+    "githubReport",
+    "updateCheck",
+    "paidPromoHide"
+  ],
+  "available": {
+    "ytWordmark": "In-page 'YouTube Premium' wordmark and red play logo. Store build shows YouWatch and the Dot play mark.",
+    "transcriptExport": "Transcript copy text, copy with times, download as Markdown.",
+    "frameNotes": "Draw-on-frame notes that save video frames as JPEG (sketch.js).",
+    "adHiding": "CSS that hides in-feed ad slots and brand video shelves.",
+    "paidPromoHide": "CSS that hides the 'Includes paid promotion' overlay.",
+    "askYouTube": "Scripted Ask YouTube panel and the saved Ask chats.",
+    "githubReport": "Report a bug / Request a feature buttons and palette commands that open a GitHub issue. Cut from the store build for now.",
+    "updateCheck": "Website-build check for a newer release on GitHub. The Web Store updates the store build itself."
+  }
+}

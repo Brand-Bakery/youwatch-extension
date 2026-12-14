@@ -1,0 +1,47 @@
+# Root is an allowlist: only these top-level paths are tracked.
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/CONTRIBUTING.md
+!/SECURITY.md
+!/LICENSE
+!/THIRD_PARTY.md
+!/youwatch/
+!/store/
+!/docs/
+!/mcp/
+
+# OS / editor
+.DS_Store
+*.log
+
+# Dependencies and build output
+node_modules/
+dist/
+out/
+*.zip
+*.crx
+*.pem
+*.key
+*.tgz
+
+# Secrets and local data, never commit
+.env
+.env.*
+*.local
+youwatch-data.json
+youwatch-errors.json
+
+# Media
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+
+# Backups and scratch anywhere
+*-backup*/
+backups/
+.patches/
+scratch/

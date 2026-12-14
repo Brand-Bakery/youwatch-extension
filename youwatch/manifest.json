@@ -1,0 +1,157 @@
+{
+  "manifest_version": 3,
+  "name": "YouWatch",
+  "version": "1.0.1",
+  "description": "A calmer YouTube: mood homes, intent sessions, learning paths and a daily watch budget.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "unlimitedStorage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://suggestqueries-clients6.youtube.com/*",
+    "https://i.ytimg.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open YouWatch"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/build.js",
+        "content/errors.js",
+        "content/early.js"
+      ],
+      "css": [
+        "content/early.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/main.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/store.js",
+        "content/yt.js",
+        "content/saved.js",
+        "content/cats.js",
+        "content/icons.js",
+        "content/ui.js",
+        "content/tips.js",
+        "content/update.js",
+        "content/ai.js",
+        "content/commands.js",
+        "content/actions.js",
+        "content/palette.js",
+        "content/keys.js", "content/zen.js",
+        "content/backup-status.js",
+        "content/feed.js",
+        "content/dashboard.js",
+        "content/brainrot.js",
+        "content/tabs.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/cat-topup.js",
+        "content/library-db.js",
+        "content/library-detect.js",
+        "content/library-ingest.js",
+        "content/library-taste.js",
+        "content/library-discover.js",
+        "content/library-free.js",
+        "content/library.js",
+        "content/onboard.js",
+        "content/discover.js",
+        "content/subs.js",
+        "content/subs-peek.js",
+        "content/chanpage.js"
+      ],
+      "run_at": "document_idle",
+      "exclude_globs": [
+        "https://www.youtube.com/watch*"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/app.js",
+        "content/settings-player.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/chapters.js",
+        "content/watch.js",
+        "content/channel-card.js",
+        "content/transcript.js",
+        "content/askchats.js",
+        "content/moviesubs.js"
+      ],
+      "run_at": "document_idle",
+      "include_globs": [
+        "https://www.youtube.com/watch*"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/vendor/freehand.js",
+        "content/sketch.js",
+        "content/links.js",
+        "content/lazy.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/errors-main.js",
+        "content/transcript-main.js",
+        "content/moviesubs-main.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "minimum_chrome_version": "111"
+}

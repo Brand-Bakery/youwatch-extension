@@ -1,0 +1,241 @@
+/* ===== Home and search takeover: hide YouTube's version while YouWatch renders ===== */
+html.yw-takeover ytd-app { display: none !important; }
+html.yw-takeover, html.yw-takeover body { background: #0b0a09 !important; overflow: hidden !important; }
+
+/* ===== Sitewide: no Shorts, no hooks, no promos ===== */
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts],
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+ytd-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+yt-chip-cloud-chip-renderer:has([title="Shorts"]),
+ytd-notification-topbar-button-renderer,
+ytd-masthead #voice-search-button,
+ytd-masthead ytd-button-renderer:has(button[aria-label="Create"]),
+ytd-guide-section-renderer:has(a[title="Trending"]),
+ytd-guide-section-renderer:has(a[title="Explore"]),
+ytd-guide-section-renderer:has(a[title="YouTube Kids"]),
+ytd-guide-section-renderer:has(a[title="YouTube Music"]),
+ytd-guide-entry-renderer:has(a[title="Explore"]),
+ytd-mini-guide-entry-renderer[aria-label="Explore"],
+ytd-video-preview, #video-preview,
+/* @cut:adHiding start */
+ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, #player-ads, ytd-promoted-sparkles-web-renderer,
+/* @cut:adHiding end */
+ytd-banner-promo-renderer, ytd-statement-banner-renderer, ytd-mealbar-promo-renderer,
+/* @cut:adHiding start */
+ytd-brand-video-singleton-renderer, ytd-brand-video-shelf-renderer,
+/* @cut:adHiding end */
+ytd-merch-shelf-renderer, ytd-ticket-shelf-renderer,
+ytd-rich-section-renderer:has(ytd-statement-banner-renderer) { display: none !important; }
+
+/* ===== Watch page in the YouWatch look ===== */
+html.yw-calm { --yw-side: 0px; color-scheme: dark; }
+html.yw-calm body { background: #0b0a09 !important; }
+html.yw-calm body::before {
+  content: ""; position: fixed; inset: -60px; z-index: -1; pointer-events: none;
+  background: var(--yw-bg) center / cover no-repeat;
+  filter: blur(48px) brightness(.42) saturate(1.25);
+}
+
+html.yw-calm ytd-app,
+html.yw-calm ytd-page-manager,
+html.yw-calm ytd-watch-flexy,
+html.yw-calm ytd-watch-flexy #columns,
+html.yw-calm #content.ytd-app { background: transparent !important; }
+
+/* YouTube's top bar and guide give way to the YouWatch sidebar. */
+html.yw-calm #masthead-container,
+html.yw-calm tp-yt-app-drawer#guide,
+html.yw-calm ytd-mini-guide-renderer { display: none !important; }
+html.yw-calm ytd-page-manager { margin-left: var(--yw-side) !important; margin-top: 0 !important; }
+html.yw-calm ytd-watch-flexy[flexy] #columns { padding-top: 64px; max-width: 1880px; margin: 0 auto; }
+/* Narrow right column: the video gets the room. */
+html.yw-calm ytd-watch-flexy { --ytd-watch-flexy-sidebar-width: 340px !important; --ytd-watch-flexy-sidebar-min-width: 300px !important; }
+html.yw-calm ytd-watch-flexy #secondary { width: 340px !important; min-width: 300px !important; }
+html.yw-calm ytd-watch-flexy #full-bleed-container { margin-left: 0 !important; }
+
+/* Video in focus. */
+html.yw-calm #ytd-player,
+html.yw-calm ytd-watch-flexy #player-container-inner #container.ytd-player {
+  border-radius: 26px !important; overflow: hidden !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 34px 90px rgba(0,0,0,.55) !important;
+}
+
+/* No recommendations, comments, end screens, autoplay card or live chat. */
+html.yw-calm #secondary #related,
+html.yw-calm ytd-watch-next-secondary-results-renderer,
+html.yw-calm #comments,
+html.yw-calm ytd-comments,
+html.yw-calm #chat-container, html.yw-calm ytd-live-chat-frame,
+html.yw-calm .ytp-endscreen-content,
+html.yw-calm .ytp-ce-element,
+html.yw-calm .ytp-autonav-endscreen-countdown-overlay,
+html.yw-calm .ytp-autonav-endscreen-upnext-container,
+html.yw-calm .ytp-suggested-action,
+/* @cut:paidPromoHide start */
+html.yw-calm .ytp-paid-content-overlay,
+/* @cut:paidPromoHide end */
+html.yw-calm .iv-branding,
+html.yw-calm #chips-wrapper,
+html.yw-calm ytd-watch-metadata #title,
+html.yw-calm ytd-watch-metadata #flexible-item-buttons,
+html.yw-calm ytd-watch-metadata #sponsor-button,
+html.yw-calm ytd-watch-metadata #top-level-buttons-computed > :not(segmented-like-dislike-button-view-model):not(ytd-segmented-like-dislike-button-renderer),
+html.yw-calm ytd-watch-metadata #actions #button-shape,
+html.yw-calm ytd-watch-flexy #teaser-carousel,
+html.yw-calm ytd-reel-shelf-renderer { display: none !important; }
+
+/* Metadata in the YouWatch type and glass. */
+html.yw-calm ytd-watch-metadata,
+html.yw-calm ytd-watch-metadata * { font-family: var(--yw-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif) !important; }
+html.yw-calm ytd-watch-metadata { margin-top: 0 !important; }
+html.yw-calm ytd-watch-metadata #description.ytd-watch-metadata {
+  background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.10);
+  border-radius: 22px !important; padding: 6px 8px !important; margin-top: 16px;
+}
+html.yw-calm ytd-watch-metadata #owner { margin-top: 18px; }
+html.yw-calm #secondary { padding-top: 8px !important; }
+html.yw-calm, html.yw-calm body { overflow-x: hidden !important; }
+html.yw-calm ytd-watch-flexy { max-width: calc(100vw - var(--yw-side)) !important; }
+
+/* ===== Room cinema: the video plays on a big screen in the room ===== */
+html.yw-cinema body::before { filter: brightness(.62) saturate(1.1); inset: 0; transition: filter 1.2s ease, transform 1.2s ease; }
+/* Playing in cinema: the room softens and dims a touch, and the frame casts a faint glow in the video's colour. */
+html.yw-cinema.yw-playing body::before { filter: blur(7px) brightness(.48) saturate(1.05); transform: scale(1.02); }
+html.yw-cinema #yw-side, html.yw-cinema #yw-head, html.yw-cinema #yw-panels,
+html.yw-cinema #below, html.yw-cinema #secondary { visibility: hidden !important; }
+html.yw-cinema ytd-page-manager { margin-left: 0 !important; }
+html.yw-cinema #ytd-player {
+  position: fixed !important; z-index: 2019 !important; left: calc(50% + var(--yw-cx, 0px)) !important; top: calc(50% + var(--yw-cy, 0px)) !important;
+  transform: translate(-50%, -50%) !important;
+  /* Leaves room for the tool rail on the right and keeps the whole player, controls included, on screen. */
+  width: min(calc(var(--yw-cine, .75) * 100vw), calc(100vw - 184px), calc(var(--yw-cine, .75) * 100vh * var(--yw-ar, 1.7778)), calc((100vh - 96px) * var(--yw-ar, 1.7778))) !important; height: auto !important; aspect-ratio: var(--yw-ar, 1.7778) !important;
+  border-radius: 30px !important; overflow: hidden !important; isolation: isolate;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.18), 0 50px 140px rgba(0,0,0,.7), 0 0 160px rgba(255,220,180,.10) !important;
+}
+html.yw-cinema.yw-playing #ytd-player { box-shadow: 0 0 0 1.5px rgba(255,255,255,.18), 0 50px 140px rgba(0,0,0,.6), 0 0 180px 10px rgb(var(--yw-amb, 255 220 180) / .22) !important; }
+html.yw-cinema #ytd-player #container, html.yw-cinema #ytd-player #movie_player { width: 100% !important; height: 100% !important; }
+html.yw-cinema #ytd-player video { width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important; object-fit: contain; }
+
+/* Cinema: YouTube keeps the video's old inline size (often from theater mode), which pushes it
+   outside the framed player and leaves an empty box. Pin the video to the frame. */
+html.yw-cinema #ytd-player #container,
+html.yw-cinema #ytd-player #movie_player,
+html.yw-cinema #ytd-player .html5-video-container { width: 100% !important; height: 100% !important; }
+html.yw-cinema #ytd-player video.html5-main-video { width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important; object-fit: contain !important; }
+html.yw-cinema #full-bleed-container, html.yw-cinema #player-full-bleed-container { overflow: visible !important; background: transparent !important; }
+
+/* Fullscreen: only the video. Letterbox stays black. */
+html.yw-fs #yw-side, html.yw-fs #yw-head, html.yw-fs #yw-panels, html.yw-fs:not(.yw-cinema) #yw-over { display: none !important; }
+html.yw-fs:not(.yw-cinema) #ytd-player { border-radius: 0 !important; box-shadow: none !important; }
+html.yw-cinema #ytd-player #movie_player, html.yw-cinema #ytd-player #container { border-radius: inherit !important; overflow: hidden !important; }
+/* Fullscreen cinema: no rail or panels beside the frame, so the size limit is the screen itself (watch.js cineMax). */
+html.yw-fs.yw-cinema #ytd-player, html.yw-fs.yw-cinema:not(.yw-locked).yw-notes #ytd-player, html.yw-fs.yw-cinema:not(.yw-locked).yw-txopen #ytd-player, html.yw-fs.yw-cinema:not(.yw-locked).yw-cmt #ytd-player {
+  left: calc(50% + var(--yw-cx, 0px)) !important;
+  width: min(calc(var(--yw-cine, .75) * 100vw), calc(var(--yw-cine, .75) * 100vh * var(--yw-ar, 1.7778))) !important; }
+
+/* Cinema replaces YouTube's chrome: no title strip, no theater or miniplayer buttons.
+   The seek bar stays (it floats over the picture now that the frame hugs the video). */
+html.yw-cinema #movie_player .ytp-chrome-top, html.yw-cinema #movie_player .ytp-gradient-top,
+html.yw-cinema #movie_player .ytp-size-button, html.yw-cinema #movie_player .ytp-miniplayer-button,
+html.yw-cinema #movie_player .ytp-overlay-top-right { display: none !important; }
+html.yw-cinema #movie_player .ytp-chrome-bottom { background: transparent !important; }
+/* The settings gear stays next to autoplay; its menu is glass and never taller than the frame. */
+html.yw-cinema #movie_player .ytp-settings-menu { background: rgba(28,26,24,.82) !important; border-radius: 16px !important;
+  backdrop-filter: blur(30px) saturate(160%); -webkit-backdrop-filter: blur(30px) saturate(160%); border: 1px solid rgba(255,255,255,.12);
+  max-height: calc(100% - 90px) !important; overflow-y: auto !important; scrollbar-width: none; }
+/* Fullscreen fit preset (A key): the frame takes the chosen ratio and the picture zooms to cover it. */
+html.yw-cinema.yw-fitcover.yw-fitcover #ytd-player video.html5-main-video { object-fit: contain !important; scale: var(--yw-fz, 1) !important; transform-origin: 50% 50% !important; }
+/* Bars baked into the stream: the frame already has the picture's shape, so cover trims exactly the bars. */
+html.yw-cinema.yw-matte #ytd-player video.html5-main-video { object-fit: cover !important; }
+/* Ambient mode paints a glow over the room. YouWatch has its own room, so ambient is always off. */
+html.yw-calm #cinematics, html.yw-calm #cinematics-container, html.yw-calm ytd-watch-flexy #cinematics { display: none !important; }
+html.yw-calm #movie_player, html.yw-calm .html5-video-player, html.yw-calm #ytd-player #container { background: #000 !important; }
+
+/* The room sits on body::before at z-index -1, so body itself must not paint over it. */
+html.yw-calm { background: #0b0a09 !important; }
+html.yw-calm body { background: transparent !important; }
+/* Never crop the picture: letterbox instead. */
+html.yw-calm #ytd-player video.html5-main-video { object-fit: contain !important; }
+
+/* Cinema lock: YouTube's own controls never appear on hover; keyboard shortcuts still work. */
+html.yw-locked #movie_player .ytp-chrome-bottom, html.yw-locked #movie_player .ytp-chrome-top,
+html.yw-locked #movie_player .ytp-gradient-bottom, html.yw-locked #movie_player .ytp-gradient-top,
+html.yw-locked #movie_player .ytp-ce-element,
+/* @cut:paidPromoHide start */
+html.yw-locked #movie_player .ytp-paid-content-overlay,
+/* @cut:paidPromoHide end */
+html.yw-locked #movie_player .ytp-pause-overlay, html.yw-locked #movie_player .ytp-overlay-top-right,
+html.yw-locked #movie_player .ytp-chapter-container, html.yw-locked #movie_player .ytp-tooltip { opacity: 0 !important; pointer-events: none !important; }
+/* Cinema idle: after 5 s without movement, the cursor goes away too. */
+html.yw-cinema.yw-idle, html.yw-cinema.yw-idle * { cursor: none !important; }
+
+/* Watch page fits the screen: no page scroll. Details live in the (i) card. */
+html.yw-calm:not(.yw-cinema), html.yw-calm:not(.yw-cinema) body { overflow: hidden !important; }
+html.yw-calm #below > :not(#yw-head) { display: none !important; }
+html.yw-calm ytd-watch-flexy #primary { max-width: calc((100vh - 196px) * 16 / 9) !important; }
+html.yw-calm ytd-watch-flexy #secondary { max-height: calc(100vh - 90px); overflow-y: auto; scrollbar-width: none; }
+
+/* Notes open in cinema: the frame moves left and shrinks so the drawer sits beside it, never on it. */
+html.yw-cinema #ytd-player { transition: left .4s cubic-bezier(.22,.9,.24,1), top .4s cubic-bezier(.22,.9,.24,1), width .4s cubic-bezier(.22,.9,.24,1), box-shadow 1.4s ease; }
+@media (prefers-reduced-motion: reduce) { html.yw-cinema body::before, html.yw-cinema #ytd-player { transition: none !important; } html.yw-cinema.yw-playing body::before { transform: none; } }
+/* Panel 400px + 24px gap on the right, an 84px lane for the rail, 24px on the left (watch.js dock() mirrors this). */
+html.yw-cinema:not(.yw-locked).yw-notes #ytd-player, html.yw-cinema:not(.yw-locked).yw-txopen #ytd-player, html.yw-cinema:not(.yw-locked).yw-cmt #ytd-player {
+  left: calc((100vw - 484px) / 2) !important;
+  width: min(calc(var(--yw-cine, .75) * 100vw), calc(100vw - 532px), calc(var(--yw-cine, .75) * 100vh * var(--yw-ar, 1.7778)), calc((100vh - 96px) * var(--yw-ar, 1.7778))) !important;
+}
+/* Lock: only the lock button stays. Drawers, the draw pill and comments step away until unlocked. */
+html.yw-cinema.yw-locked #yw-head, html.yw-cinema.yw-locked #yw-transcript, html.yw-cinema.yw-locked #yw-sketch { display: none !important; }
+html.yw-calm.yw-locked.yw-cmt ytd-watch-flexy #below > ytd-comments#comments, html.yw-calm.yw-locked.yw-cmt ytd-watch-flexy ytd-comments#comments { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+html.yw-cinema.yw-notes #movie_player .ytp-chrome-bottom, html.yw-cinema.yw-txopen #movie_player .ytp-chrome-bottom { opacity: 1; }
+
+/* A drawer (notes, pad, transcript) takes the right column's place; the column steps aside so nothing stacks. */
+html.yw-dock.yw-notes ytd-watch-flexy #secondary, html.yw-dock.yw-txopen ytd-watch-flexy #secondary, html.yw-dock.yw-cmt ytd-watch-flexy #secondary { visibility: hidden !important; opacity: 0; }
+html.yw-calm ytd-watch-flexy #secondary { transition: opacity .25s; }
+
+/* Info card floats over the page; nothing reflows when it opens. */
+
+/* Fullscreen "edge to edge": YouTube's own fullscreen, no room, no frame. */
+html.yw-fs-native body::before { display: none !important; }
+html.yw-fs-native #ytd-player { border-radius: 0 !important; box-shadow: none !important; }
+html.yw-resizing #ytd-player { transition: none !important; }
+html.yw-resizing, html.yw-resizing * { cursor: grabbing !important; user-select: none !important; }
+html.yw-calm, html.yw-takeover, html.yw-calm *, html.yw-takeover body { scrollbar-width: none !important; }
+html.yw-calm ::-webkit-scrollbar, html.yw-takeover ::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+
+/* YouTube's own side panels (chapters, transcript, "In this video", Ask) never show on a calm watch page.
+   YouWatch has its own chapters card and transcript drawer. The panels stay in the DOM, parked
+   off-screen, so the transcript reader can still borrow them. Theater mode is replaced by Cinema. */
+html.yw-calm ytd-engagement-panel-section-list-renderer {
+  position: fixed !important; left: -12000px !important; top: 0 !important; width: 420px !important; height: 85vh !important;
+  opacity: 0 !important; pointer-events: none !important; }
+html.yw-calm #movie_player .ytp-size-button { display: none !important; }
+
+/* Comments (optional): YouTube's own section in the drawer slot, in glass. Only shown while open. */
+html.yw-calm.yw-cmt ytd-watch-flexy #below > ytd-comments#comments, html.yw-calm.yw-cmt ytd-watch-flexy ytd-comments#comments {
+  display: block !important; visibility: visible !important; position: fixed !important; z-index: 2022;
+  top: var(--yw-dk-t, 76px); right: var(--yw-dk-r, 24px); bottom: var(--yw-dk-b, 24px); width: var(--yw-dk-w, 400px); max-width: calc(100vw - 32px); box-sizing: border-box;
+  margin: 0 !important; padding: 18px 20px !important; overflow-y: auto !important; overscroll-behavior: contain; scrollbar-width: none;
+  border-radius: 28px; background: linear-gradient(180deg, rgba(40,38,36,.58), rgba(22,21,20,.68));
+  backdrop-filter: blur(60px) saturate(180%); -webkit-backdrop-filter: blur(60px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 90px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); }
+html.yw-calm.yw-cmt ytd-comments#comments * { font-family: var(--yw-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif) !important; }
+html.yw-calm.yw-cmt ytd-comments#comments ytd-comments-header-renderer #title { margin-top: 0 !important; }
+
+/* Normal watch layout (watch.js fitWatch): YouWatch sets the video width (--yw-pw); the right column takes what's
+   left, 280 to 400px, and both sit centred. Overrides YouTube's own min player width so small windows fit. */
+html.yw-pfit ytd-watch-flexy #columns { display: flex !important; justify-content: center !important; align-items: flex-start !important; gap: 24px !important;
+  padding: 16px 24px 0 !important; margin: 0 auto !important; max-width: none !important; min-width: 0 !important; box-sizing: border-box !important; }
+html.yw-pfit ytd-watch-flexy #primary { flex: 0 0 var(--yw-pw) !important; width: var(--yw-pw) !important; min-width: 0 !important; max-width: var(--yw-pw) !important;
+  margin: 0 !important; padding: 0 !important; }
+/* The right column starts under the fixed minutes pill (watch.js .tbud: top 18px, 40px tall). */
+html.yw-pfit ytd-watch-flexy #secondary { flex: 0 1 400px !important; width: auto !important; min-width: 280px !important; max-width: 400px !important;
+  margin: 0 !important; padding: 56px 0 0 !important; box-sizing: border-box !important; max-height: calc(100vh - 32px) !important; }
+html.yw-pfit ytd-watch-flexy #player-container-outer, html.yw-pfit ytd-watch-flexy #player-container-inner { max-width: none !important; min-width: 0 !important; }
+
+/* ===== Zen mode (zen.js): only the search field. The page underneath is not painted. ===== */
+html.yw-zen, html.yw-zen body { overflow: hidden !important; background: #0A0A0B !important; }
+html.yw-zen body { visibility: hidden !important; }
